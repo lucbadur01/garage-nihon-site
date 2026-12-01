@@ -102,8 +102,8 @@ import { whatsappUrl } from '../lib/contact';
   }
 
   [data-solid] .pill {
-    background: rgb(10 12 15 / 0.62);
-    border-color: rgb(244 245 246 / 0.08);
+    background: rgb(5 5 5 / 0.62);
+    border-color: rgb(245 243 239 / 0.08);
     -webkit-backdrop-filter: blur(18px) saturate(140%);
     backdrop-filter: blur(18px) saturate(140%);
   }
@@ -123,20 +123,22 @@ import { whatsappUrl } from '../lib/contact';
     margin: 0;
     padding: 0;
     display: flex;
-    gap: 1.75rem;
-    font-size: 0.875rem;
+    gap: 2.25rem;
+    font-size: 0.75rem;
     font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
   }
 
   .pill__links a {
-    color: var(--ink-soft);
+    color: var(--text-2);
     text-decoration: none;
     transition: color 200ms ease-out;
   }
 
   @media (hover: hover) {
     .pill__links a:hover {
-      color: var(--ink);
+      color: var(--text);
     }
   }
 
@@ -243,7 +245,7 @@ import { whatsappUrl } from '../lib/contact';
       display: none;
     }
     [data-solid] .pill {
-      background: var(--stage-raised);
+      background: var(--surface);
       backdrop-filter: none;
     }
   }

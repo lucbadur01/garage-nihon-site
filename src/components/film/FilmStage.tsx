@@ -255,7 +255,7 @@ export default function FilmStage({ ferrari, intro, orbit, chapters }: Props) {
           if (active > 0 && rise < 1) drawChapterImage(active - 1, 1, 0, 0, W, H);
           // escurece o que está por baixo enquanto o novo sobe
           if (rise < 1 || fade < 1) {
-            cctx.fillStyle = `rgba(6,7,9,${(0.62 * (reduce ? fade : rise)).toFixed(3)})`;
+            cctx.fillStyle = `rgba(5,5,5,${(0.62 * (reduce ? fade : rise)).toFixed(3)})`;
             cctx.fillRect(0, 0, W, H);
           }
           const top = H * (1 - rise);
@@ -272,7 +272,7 @@ export default function FilmStage({ ferrari, intro, orbit, chapters }: Props) {
             cctx.shadowColor = 'rgba(0,0,0,0.55)';
             cctx.shadowBlur = mobile ? 24 : 48;
             cctx.shadowOffsetY = mobile ? -8 : -16;
-            cctx.fillStyle = '#0a0c0f';
+            cctx.fillStyle = '#050505';
             cctx.fill();
             cctx.shadowColor = 'transparent';
             cctx.clip();

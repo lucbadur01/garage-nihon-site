@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "source": "DESIGN.md",
+  "world": "cinema-noturno",
+  "motion": {
+    "easeOut": "cubic-bezier(0.16, 1, 0.3, 1)",
+    "press": { "transform": "scale(0.97)", "duration": "100ms" },
+    "captionLine": { "from": "translateY(115%)", "duration": "900ms", "stagger": "70ms" },
+    "captionExit": { "duration": "220ms" },
+    "headlineBlurIn": { "blur": "12px", "rise": "0.18em", "duration": "1.1s", "stagger": "45ms" },
+    "reducedMotion": "troca movimento por esmaecer; filme fica no primeiro quadro"
+  },
+  "shadows": {
+    "chapterRise": "0 -16px 48px rgba(0,0,0,0.55)",
+    "stepCard": "0 -18px 40px rgb(0 0 0 / 0.35)"
+  },
+  "materials": {
+    "navPillSolid": "rgb(5 5 5 / 0.62) + backdrop-filter blur(18px) saturate(140%)",
+    "edgeBlur": "5 camadas de backdrop-filter 0.5px a 8px, mascaradas em faixas"
+  },
+  "focus": { "outline": "2px solid #f5f3ef", "offset": "3px" },
+  "contrast": {
+    "branco-luz/preto-cena": "18.4:1",
+    "cinza-claro/preto-cena": "10.2:1",
+    "cinza-filme/preto-cena": "6.1:1",
+    "branco/vermelho-nihon": "6.0:1"
+  }
+}

@@ -28,7 +28,7 @@ Degradê roxo, brilho em botão, fonte serifada itálica, card dentro de card, g
 
 THESIS: o site é um único filme em que o carro entra exposto e sai protegido. Cada serviço é uma cena no mesmo palco, não um card numa grade de serviços.
 
-OWN-WORLD: palco preto-azulado `#0F1318` e quase preto `#0A0C0F`, luz branca fria das fotos do estúdio e reflexo hexagonal como única textura, sempre fotográfico e nunca desenhado. Vermelho `#C51319` só no logo, nas ações do WhatsApp e no item ativo. Bebas Neue gigante com −0.02em, Montserrat 400/500/600 no texto. Sem bordas arredondadas grandes, sem sombras decorativas, sem brilho.
+OWN-WORLD: cinema noturno (ver DESIGN.md). Preto cena #050505, branco luz #F5F3EF, cinza filme #8C8C8F. O vermelho Nihon #C51319 aparece só na Ferrari e nas ações. Big Shoulders Display 900 em caixa alta, Manrope no texto e JetBrains Mono nos créditos e marcadores. Granulação, luz dura e créditos de rodapé.
 
 STORY: o visitante vê o carro real no estúdio real, entende os três serviços na pele da pintura e dos vidros, reconhece as marcas, sabe como é o atendimento, vê os trabalhos e as vozes dos clientes, e pede orçamento.
 

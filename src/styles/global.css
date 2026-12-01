@@ -1,27 +1,42 @@
-/* Garage Nihon: palco escuro, o carro é o protagonista. */
-@import '@fontsource/bebas-neue/latin-400.css';
-@import '@fontsource/montserrat/latin-400.css';
-@import '@fontsource/montserrat/latin-500.css';
-@import '@fontsource/montserrat/latin-600.css';
+/* Garage Nihon · Direção A, cinema noturno: preto profundo, luz dura, vermelho só na Ferrari e na ação. */
+@import '@fontsource/big-shoulders-display/latin-900';
+@import '@fontsource/manrope/latin-400';
+@import '@fontsource/manrope/latin-500';
+@import '@fontsource/manrope/latin-600';
+@import '@fontsource/jetbrains-mono/latin-500';
 
 :root {
   color-scheme: dark;
 
-  /* Cores do site atual */
-  --stage: #0a0c0f;
-  --stage-raised: #0f1318;
-  --ink: #f4f5f6;
-  --ink-soft: #b9bec6;
-  --ink-faint: #868d98;
-  --line: rgb(244 245 246 / 0.12);
-  --red: #c51319;
-  --red-deep: #9f0b10;
-  --red-ink: #ffffff;
+  /* Primitivas */
+  --preto-cena: #050505;
+  --noite: #0e0e10;
+  --noite-2: #17171a;
+  --branco-luz: #f5f3ef;
+  --cinza-claro: #b9b7b2;
+  --cinza-filme: #8c8c8f;
+  --vermelho-nihon: #c51319;
+  --vermelho-fundo: #9f0b10;
 
-  --font-display: 'Bebas Neue', 'Oswald', 'Arial Narrow', sans-serif;
-  --font-body: 'Montserrat', system-ui, sans-serif;
+  /* Papéis */
+  --canvas: var(--preto-cena);
+  --surface: var(--noite);
+  --surface-2: var(--noite-2);
+  --text: var(--branco-luz);
+  --text-2: var(--cinza-claro);
+  --text-3: var(--cinza-filme);
+  --line: rgb(245 243 239 / 0.12);
+  --action: var(--vermelho-nihon);
+  --action-hover: var(--vermelho-fundo);
+  --on-action: #ffffff;
+  --focus: var(--branco-luz);
 
-  --gutter: clamp(1rem, 4vw, 3rem);
+  /* Tipografia: display condensada de cartaz, texto humanista, mono para créditos e marcadores */
+  --font-display: 'Big Shoulders Display', 'Arial Narrow', sans-serif;
+  --font-body: 'Manrope', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+  --gutter: clamp(1rem, 4vw, 3.5rem);
   --header-h: 4.25rem;
 
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
@@ -34,19 +49,20 @@
 }
 
 html {
-  background: var(--stage);
+  background: var(--canvas);
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
 }
 
 body {
   margin: 0;
-  background: var(--stage);
-  color: var(--ink);
+  background: var(--canvas);
+  color: var(--text);
   font-family: var(--font-body);
   font-size: 1rem;
-  line-height: 1.6;
+  line-height: 1.62;
   font-weight: 400;
+  letter-spacing: 0.005em; /* texto claro em fundo escuro: um pouco mais de ar */
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   -webkit-tap-highlight-color: transparent;
@@ -64,18 +80,18 @@ a {
 }
 
 ::selection {
-  background: var(--red);
-  color: var(--red-ink);
+  background: var(--action);
+  color: var(--on-action);
 }
 
 :focus-visible {
-  outline: 2px solid var(--ink);
+  outline: 2px solid var(--focus);
   outline-offset: 3px;
   border-radius: 2px;
 }
 
 html {
-  scrollbar-color: rgb(244 245 246 / 0.28) var(--stage);
+  scrollbar-color: rgb(245 243 239 / 0.24) var(--canvas);
 }
 
 .visually-hidden {
@@ -104,7 +120,7 @@ html.lenis body {
 
 /* Botão principal: WhatsApp. Sólido, sem brilho. Pressionado = scale(0.97) em 100ms. */
 .btn {
-  --btn-bg: var(--red);
+  --btn-bg: var(--action);
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -114,7 +130,7 @@ html.lenis body {
   border: 0;
   border-radius: 999px;
   background: var(--btn-bg);
-  color: var(--red-ink);
+  color: var(--on-action);
   font: 600 0.9375rem/1 var(--font-body);
   letter-spacing: 0.01em;
   text-decoration: none;
@@ -131,7 +147,7 @@ html.lenis body {
 }
 @media (hover: hover) {
   .btn:hover {
-    --btn-bg: var(--red-deep);
+    --btn-bg: var(--action-hover);
   }
 }
 .btn svg {
@@ -199,4 +215,22 @@ html.lenis body {
     transition: opacity 400ms ease-out;
     transition-delay: 0ms;
   }
+}
+
+/* Papéis tipográficos */
+.t-display {
+  font-family: var(--font-display);
+  font-weight: 900;
+  text-transform: uppercase;
+  line-height: 0.84;
+  letter-spacing: -0.01em;
+}
+.t-label {
+  font-family: var(--font-mono);
+  font-weight: 500;
+  font-size: 0.75rem;
+  line-height: 1.4;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
 }
