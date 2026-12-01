@@ -29,7 +29,7 @@ Site institucional da Garage Nihon, centro automotivo premium em Campinas. Ele e
 ## Positioning
 
 - **Centro automotivo completo em um só lugar:** mecânica, estética automotiva, películas (insulfilm), PPF, vitrificação, detailing, som, acessórios, martelinho e performance. O cliente centraliza todos os cuidados com o veículo.
-- **Procedência certificada:** 3M Pro Shop e GYEON Certified Detailer, além de certificações AVG, Liqui Moly, Across e BLAM. Trabalha com produtos de procedência e com a tecnologia adequada a cada veículo.
+- **Procedência certificada:** 3M Pro Shop e GYEON Certified Detailer, além de certificações AVG, Liqui Moly e BLAM. Trabalha com produtos de procedência e com a tecnologia adequada a cada veículo.
 - **Valores japoneses como método:** "Nihon" faz referência ao Japão. A marca se associa à atenção aos detalhes, disciplina, organização, cuidado e busca pela excelência, que é como se propõe a cuidar de cada carro e atender cada cliente.
 
 ## Operating Context
@@ -58,17 +58,18 @@ Coletado do site atual em 01/12/2026. Inventário em `assets/README.md`, textos 
 - **Logo:** `assets/brand/` (cabeçalho: `logo-nihon-horizontal.png`). Usar exatamente como está, sem redesenhar.
 - **Contato:** WhatsApp (19) 99808-5212 (`5519998085212`), Av. Brasil, 1923 - Jardim Brasil - Campinas/SP.
 - **Horário:** segunda a sexta, 8h às 18h; sábado, 8h às 13h.
-- **História (fonte: site atual):** em 1991 Eduardo, sócio fundador, volta do Japão e monta com o irmão André uma auto elétrica. Em 1999 surge a Nihon Sound. O site fala em "mais de 30 anos de experiência".
-- **Avaliações:** 4 avaliações do Google publicadas no site atual, com nome do autor, e selo "4,6 no Google" (conferir a nota atual).
+- **História (fonte: site atual, confirmada pelo dono):** em 1991 Eduardo, sócio fundador, volta do Japão e monta com o irmão André uma auto elétrica. Em 1999 surge a Nihon Sound. Usar "desde 1991" e "35 anos" (1991 a 2026). Não usar "mais de 30 anos", para não ficar incoerente.
+- **Avaliações:** 4 avaliações reais do Google publicadas no site atual, citadas com o nome do cliente como aparece no Google. Não mostrar nota fixa: usar "avaliações reais no Google".
 - **Certificações com prova no site:** Autorizada 3M Películas (desde 2022) e Dimension Customs (revestimento cerâmico). Liqui Moly, K&N, Fuchs e Mahovi aparecem como marcas usadas na mecânica.
 - **Mídia real:** fotos de trabalhos e da fachada em `assets/photos/`. Vídeo real de PPF numa BMW 330 M Sport preta, filmado no estúdio da loja, em `assets/video/`, com 20 quadros em `assets/photos/frames-video/`.
 
 - **Fotos atuais do Instagram:** `assets/photos/instagram/` (McLaren antes e depois, Hellcat, Lucid Air, fachada 2026).
-- **Logos de certificação:** 3M, GYEON e Liqui Moly em `assets/certifications/logos/`. A fachada mostra placas de 3M, AVG e Liqui Moly.
-- **Insulfilm:** rascunho pesquisado em `assets/content/texto-insulfilm.md`, aguardando aprovação.
+- **Logos de marcas parceiras:** 3M, GYEON, Liqui Moly, AVG (avgprotection.com.br) e BLAM (blam-audio.com.br, som) em `assets/certifications/logos/`. Across saiu: não usar. A fachada mostra placas de 3M, AVG e Liqui Moly.
+- **McLaren antes e depois:** o serviço foi PPF fosco.
+- **Processo de atendimento (confirmado):** WhatsApp, avaliação do carro, proposta com opções e garantia antes de fechar, aplicação em setor exclusivo, entrega.
+- **Insulfilm:** texto pesquisado em `assets/content/texto-insulfilm.md`.
 - **Confirmado pelo dono (01/12/2026):** "15 prêmios recebidos" e "o melhor e o primeiro AutoShop de Campinas/SP" podem ser usados.
 
-Ainda faltam (pedir, não inventar): logos de AVG, Across e BLAM.
 
 Não fabricar depoimentos, notas de avaliação, número de carros atendidos, anos de mercado, preços, prazos de garantia ou condições do ambiente.
 

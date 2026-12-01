@@ -1,0 +1,198 @@
+---
+import { getImage } from 'astro:assets';
+import HeroStage, { type HeroMedia } from './HeroStage';
+import car from '../../assets/hero/bmw-330-frente.png';
+
+// Hoje: foto recortada do carro.
+// Para usar a sequência de quadros do vídeo (carro girando), passe `frames` com as URLs
+// dos quadros em ordem (por exemplo, arquivos em /public/hero/quadros/) e o tamanho deles.
+interface Props {
+  frames?: string[];
+  frameWidth?: number;
+  frameHeight?: number;
+}
+const { frames, frameWidth = 1920, frameHeight = 1080 } = Astro.props;
+const widths = [480, 720, 960, 1166];
+const variants = await Promise.all(
+  widths.map((width) => getImage({ src: car, width, format: 'webp', quality: 82 })),
+);
+const largest = variants[variants.length - 1];
+
+const media: HeroMedia = frames?.length
+  ? { type: 'frames', frames, width: frameWidth, height: frameHeight, alt: 'Carro girando no estúdio da Garage Nihon' }
+  : {
+  type: 'image',
+  src: largest.src,
+  srcSet: variants.map((v, i) => `${v.src} ${widths[i]}w`).join(', '),
+  sizes: '(max-width: 640px) 100vw, min(64vw, 80svh)',
+  width: car.width,
+  height: car.height,
+  alt: 'BMW 330 M Sport preta no estúdio da Garage Nihon, com o reflexo da luz hexagonal no capô',
+};
+---
+
+{media.type === 'image' && (
+  <link rel="preload" as="image" imagesrcset={media.srcSet} imagesizes={media.sizes} fetchpriority="high" />
+)}
+{media.type === 'frames' && <link rel="preload" as="image" href={media.frames[0]} fetchpriority="high" />}
+
+<HeroStage
+  client:load
+  words={['PPF', 'VITRIFICAÇÃO', 'INSULFILM']}
+  labels={['PPF', 'Vitrificação', 'Insulfilm']}
+  media={media}
+  tagline="Tudo para o seu carro. Campinas, desde 1991."
+/>
+
+<style is:global>
+  .hero {
+    position: relative;
+    height: 320svh;
+    background: var(--stage);
+  }
+
+  .hero__stage {
+    position: sticky;
+    top: 0;
+    height: 100svh;
+    overflow: hidden;
+    isolation: isolate;
+    background:
+      radial-gradient(60% 38% at 50% 92%, rgb(255 255 255 / 0.07), transparent 70%),
+      var(--stage);
+  }
+
+  /* Palavra gigante, atrás do carro */
+  .hero__words {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+  }
+
+  .hero__word {
+    position: absolute;
+    left: 50%;
+    top: 27%;
+    translate: -50% -50%;
+    font-family: var(--font-display);
+    font-weight: 400;
+    /* Cabe na largura (90vw) sem passar de ~60% da altura. Bebas Neue tem caracteres de ~0.4em. */
+    font-size: min(calc(90vw / (var(--chars) * 0.41)), 46svh);
+    line-height: 0.82;
+    letter-spacing: -0.02em;
+    white-space: nowrap;
+    color: var(--ink);
+    will-change: transform, opacity;
+  }
+
+  /* Carro, na frente da palavra */
+  .hero__car {
+    position: absolute;
+    z-index: 1;
+    left: 50%;
+    bottom: 0;
+    width: min(64vw, 80svh);
+    margin-left: calc(min(64vw, 80svh) / -2);
+    transform-origin: 50% 100%;
+    will-change: transform;
+  }
+
+  .hero__car img,
+  .hero__car canvas {
+    width: 100%;
+    height: 100%;
+    user-select: none;
+    -webkit-user-select: none;
+    /* A parte de baixo some no palco escuro */
+    -webkit-mask-image: linear-gradient(to bottom, #000 72%, transparent 98%);
+    mask-image: linear-gradient(to bottom, #000 72%, transparent 98%);
+  }
+
+  .hero__tagline {
+    position: absolute;
+    z-index: 2;
+    left: var(--gutter);
+    bottom: clamp(1.25rem, 4svh, 2.5rem);
+    margin: 0;
+    max-width: 16rem;
+    font-size: 0.9375rem;
+    font-weight: 500;
+    line-height: 1.4;
+    color: var(--ink);
+  }
+
+  .hero__index {
+    position: absolute;
+    z-index: 2;
+    right: var(--gutter);
+    bottom: clamp(1.25rem, 4svh, 2.5rem);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 0.35rem;
+    font-size: 0.8125rem;
+    font-weight: 500;
+    line-height: 1.3;
+    color: var(--ink-faint);
+  }
+
+  .hero__index li {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    transition: color 200ms var(--ease-out);
+  }
+
+  .hero__index li::before {
+    content: '';
+    width: 1.25rem;
+    height: 2px;
+    background: currentColor;
+    opacity: 0.4;
+    transform-origin: right center;
+    transform: scaleX(0.5);
+    transition:
+      transform 300ms var(--ease-out),
+      opacity 200ms var(--ease-out),
+      background-color 200ms var(--ease-out);
+  }
+
+  .hero__index li[aria-current='step'] {
+    color: var(--ink);
+  }
+
+  .hero__index li[aria-current='step']::before {
+    background: var(--red);
+    opacity: 1;
+    transform: scaleX(1);
+  }
+
+  @media (max-width: 640px) {
+    .hero__word {
+      top: 34%;
+      font-size: min(calc(92vw / (var(--chars) * 0.41)), 44svh);
+    }
+
+    .hero__car {
+      width: 108vw;
+      margin-left: -54vw;
+      bottom: 9svh;
+    }
+
+    .hero__tagline {
+      max-width: 11rem;
+      font-size: 0.875rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hero__index li,
+    .hero__index li::before {
+      transition: none;
+    }
+  }
+</style>

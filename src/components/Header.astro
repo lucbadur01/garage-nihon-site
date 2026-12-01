@@ -1,0 +1,135 @@
+---
+import { Image } from 'astro:assets';
+import logo from '../assets/logo-nihon-horizontal.png';
+import WhatsAppIcon from './WhatsAppIcon.astro';
+import { whatsappUrl } from '../lib/contact';
+---
+
+<header class="site-header">
+  <a class="site-header__brand" href="/" aria-label="Garage Nihon, página inicial">
+    <!-- Logo exatamente como no site atual -->
+    <Image src={logo} alt="Garage Nihon" width={190} height={30} densities={[1, 2]} loading="eager" />
+  </a>
+  <a class="btn site-header__cta" href={whatsappUrl()} target="_blank" rel="noopener" aria-label="Pedir orçamento no WhatsApp">
+    <WhatsAppIcon />
+    <span>Orçamento</span>
+  </a>
+</header>
+
+<a class="btn mobile-cta" href={whatsappUrl()} target="_blank" rel="noopener" data-mobile-cta tabindex="-1" aria-hidden="true">
+  <WhatsAppIcon />
+  <span>Pedir orçamento no WhatsApp</span>
+</a>
+
+<script>
+  // A barra fixa do celular aparece quando o hero termina
+  // e some enquanto o botão grande do fechamento está na tela.
+  const cta = document.querySelector<HTMLElement>('[data-mobile-cta]');
+  const hero = document.querySelector<HTMLElement>('.hero');
+  const closeCta = document.querySelector<HTMLElement>('[data-close-cta]');
+  if (cta && hero) {
+    let shown = false;
+    let ticking = false;
+    const update = () => {
+      ticking = false;
+      const vh = window.innerHeight;
+      const heroDone = hero.getBoundingClientRect().bottom <= vh * 1.02;
+      let closeInView = false;
+      if (closeCta) {
+        const r = closeCta.getBoundingClientRect();
+        closeInView = r.top < vh && r.bottom > 0;
+      }
+      const next = heroDone && !closeInView;
+      if (next === shown) return;
+      shown = next;
+      cta.toggleAttribute('data-visible', next);
+      cta.setAttribute('aria-hidden', String(!next));
+      cta.tabIndex = next ? 0 : -1;
+    };
+    const onScroll = () => {
+      if (!ticking) {
+        ticking = true;
+        requestAnimationFrame(update);
+      }
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll, { passive: true });
+    update();
+  }
+</script>
+
+<style>
+  .site-header {
+    position: fixed;
+    z-index: 50;
+    inset: 0 0 auto 0;
+    height: var(--header-h);
+    padding: 0 var(--gutter);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    pointer-events: none;
+  }
+
+  .site-header > * {
+    pointer-events: auto;
+  }
+
+  .site-header__brand {
+    display: block;
+    line-height: 0;
+  }
+
+  .site-header__brand img {
+    width: clamp(132px, 14vw, 190px);
+    height: auto;
+  }
+
+  .mobile-cta {
+    position: fixed;
+    z-index: 60;
+    left: 1rem;
+    right: 1rem;
+    bottom: calc(0.75rem + env(safe-area-inset-bottom));
+    min-height: 3.25rem;
+    font-size: 1rem;
+    opacity: 0;
+    translate: 0 1.5rem;
+    pointer-events: none;
+    transition:
+      opacity 240ms var(--ease-out),
+      translate 400ms var(--ease-out),
+      transform 100ms ease-out,
+      background-color 160ms ease-out;
+  }
+
+  .mobile-cta[data-visible] {
+    opacity: 1;
+    translate: 0 0;
+    pointer-events: auto;
+  }
+
+  @media (min-width: 721px) {
+    .mobile-cta {
+      display: none;
+    }
+  }
+
+  @media (max-width: 720px) {
+    .site-header__cta span {
+      display: none;
+    }
+    .site-header__cta {
+      width: 2.75rem;
+      padding: 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .mobile-cta {
+      translate: 0 0;
+      transition: opacity 240ms ease-out;
+    }
+  }
+</style>

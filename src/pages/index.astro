@@ -1,0 +1,102 @@
+---
+import Base from '../layouts/Base.astro';
+import Header from '../components/Header.astro';
+import Hero from '../components/hero/Hero.astro';
+import WhatsAppIcon from '../components/WhatsAppIcon.astro';
+import { ADDRESS, HOURS, WHATSAPP_DISPLAY, whatsappUrl } from '../lib/contact';
+---
+
+<Base
+  title="Garage Nihon · PPF, vitrificação, insulfilm e mecânica em Campinas"
+  description="Centro automotivo completo em Campinas desde 1991: PPF, vitrificação, insulfilm, estética, mecânica, som e performance. Peça seu orçamento pelo WhatsApp."
+>
+  <Header />
+  <main>
+    <Hero />
+
+    <!-- Os capítulos (PPF, vitrificação, insulfilm, marcas, processo, galeria, avaliações) entram aqui na próxima etapa. -->
+
+    <section class="close" aria-labelledby="close-title">
+      <h2 id="close-title" class="close__title">Seu carro nas melhores mãos.</h2>
+      <a class="btn close__cta" href={whatsappUrl()} target="_blank" rel="noopener" data-close-cta>
+        <WhatsAppIcon />
+        <span>Pedir orçamento no WhatsApp</span>
+      </a>
+      <dl class="close__info">
+        <div>
+          <dt>Endereço</dt>
+          <dd>
+            <a href={ADDRESS.mapUrl} target="_blank" rel="noopener">
+              {ADDRESS.street} · {ADDRESS.district}<br />{ADDRESS.city}
+            </a>
+          </dd>
+        </div>
+        <div>
+          <dt>Horário</dt>
+          <dd>
+            {HOURS.map((h) => (
+              <span class="close__hours">{h.days}: {h.time}</span>
+            ))}
+          </dd>
+        </div>
+        <div>
+          <dt>WhatsApp</dt>
+          <dd><a href={whatsappUrl()} target="_blank" rel="noopener">{WHATSAPP_DISPLAY}</a></dd>
+        </div>
+      </dl>
+    </section>
+  </main>
+</Base>
+
+<style>
+  .close {
+    padding: clamp(5rem, 14vw, 10rem) var(--gutter) calc(clamp(4rem, 10vw, 7rem) + env(safe-area-inset-bottom));
+    background: var(--stage-raised);
+  }
+
+  .close__title {
+    margin: 0 0 2rem;
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: clamp(3rem, 9vw, 7.5rem);
+    line-height: 0.9;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+
+  .close__cta {
+    min-height: 3.5rem;
+    padding: 0 1.75rem;
+    font-size: 1.0625rem;
+  }
+
+  .close__info {
+    margin: clamp(3rem, 7vw, 5rem) 0 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+    gap: 2rem;
+    max-width: 60rem;
+  }
+
+  .close__info dt {
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: var(--ink-faint);
+    margin-bottom: 0.4rem;
+  }
+
+  .close__info dd {
+    margin: 0;
+    font-weight: 500;
+    color: var(--ink);
+  }
+
+  .close__info a {
+    text-decoration-color: rgb(244 245 246 / 0.35);
+    text-underline-offset: 0.2em;
+  }
+
+  .close__hours {
+    display: block;
+  }
+</style>

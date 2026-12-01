@@ -61,7 +61,10 @@ Os melhores para foto principal: **14** (frente com o reflexo hexagonal), **24**
 - gyeon.svg: retirado do cabeçalho do site oficial gyeon.co.
 - liqui-moly.svg: retirado do site oficial liqui-moly.com. O manual da marca proíbe redesenhar, distorcer ou mudar as cores.
 
-Faltam AVG, Across e BLAM. Não encontrei site oficial dessas marcas para confirmar o logo certo.
+- avg-branco-verde.png: logo oficial do site avgprotection.com.br, versão branca e verde, já pensada para fundo escuro.
+- blam.png: logo do site blam-audio.com.br, com a frase "Driven by passion." embaixo (cortar antes de usar).
+
+A Across saiu da lista a pedido do dono.
 
 ## content/
 
