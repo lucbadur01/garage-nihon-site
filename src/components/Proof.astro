@@ -1,0 +1,46 @@
+---
+import { Image } from 'astro:assets';
+import logo3m from '../assets/brands/3m.svg';
+import gyeon from '../assets/brands/gyeon.svg';
+import liquiMoly from '../assets/brands/liqui-moly.svg';
+import avg from '../assets/brands/avg.png';
+import blam from '../assets/brands/blam.png';
+
+// Marcas com que a loja trabalha e é certificada (PRODUCT.md). Across saiu a pedido do dono.
+const brands = [
+  { src: logo3m, alt: '3M', note: 'Aplicador autorizado desde 2022', h: 64 },
+  { src: gyeon, alt: 'GYEON', note: 'Certified Detailer', h: 30 },
+  { src: avg, alt: 'AVG', note: 'Proteção automotiva', h: 34 },
+  { src: liquiMoly, alt: 'Liqui Moly', note: 'Mecânica', h: 46 },
+  { src: blam, alt: 'BLAM', note: 'Som automotivo', h: 44 },
+];
+---
+
+<section class="proof" aria-labelledby="proof-title">
+  <div class="proof__inner">
+    <h2 id="proof-title" class="proof__statement" data-reveal>
+      35 anos cuidando de carros em Campinas. <span>15 prêmios.</span> O primeiro AutoShop da cidade.
+    </h2>
+    <p class="proof__lead" data-reveal style="--i: 1">
+      Desde 1991, quando Eduardo voltou do Japão e abriu, com o irmão André, uma auto elétrica. Hoje: estética,
+      películas, mecânica, som e performance num só lugar, com as marcas que você conhece.
+    </p>
+    <ul class="proof__brands" aria-label="Marcas parceiras e certificações">
+      {
+        brands.map((b, i) => (
+          <li class="proof__brand" data-reveal style={`--i: ${i + 2}`}>
+            <Image
+              src={b.src}
+              alt={b.alt}
+              height={b.h}
+              width={Math.round((b.h * b.src.width) / b.src.height)}
+              densities={[1, 2]}
+              loading="lazy"
+            />
+            <span>{b.note}</span>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>

@@ -48,6 +48,8 @@ Os melhores para foto principal: **14** (frente com o reflexo hexagonal), **24**
 
 ## video/
 
+- ferrari-812-orbita-gemini.mp4: 10 s, 1280×720. Ferrari 812 Superfast vermelha num estúdio preto com teto hexagonal, a câmera girando em volta. Vídeo gerado com IA (Gemini/Veo) e enviado pelo dono em 01/12/2026. Os segundos 0 a 9 viram os 108 quadros do hero em `public/hero/ferrari/` (`d/` para computador, `m/` para celular e `mask/` com o recorte do carro, feito com rembg BiRefNet).
+
 - ppf-bmw-330-m-sport-preta.mp4: 1min46s, 1080p, aplicação de PPF numa BMW 330 M Sport preta, filmada na loja. Comprimido para 42 MB e sem áudio. O original de 171 MB passa do limite do GitHub e não foi versionado.
 
 ## certifications/

@@ -1,0 +1,273 @@
+/* Capítulos de serviço: cena fixa, antes e depois guiado pelo scroll. */
+
+.chapter {
+  position: relative;
+  height: 260svh;
+  background: var(--stage);
+}
+
+.chapter__stage {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: minmax(0, 62fr) minmax(0, 38fr);
+  align-items: center;
+}
+
+.chapter--left .chapter__stage {
+  grid-template-columns: minmax(0, 38fr) minmax(0, 62fr);
+}
+
+.chapter__visual {
+  position: relative;
+  margin: 0;
+  height: 100svh;
+  overflow: hidden;
+  background: var(--stage-raised);
+  isolation: isolate;
+}
+
+.chapter--right .chapter__visual {
+  grid-column: 1;
+  grid-row: 1;
+}
+.chapter--right .chapter__text {
+  grid-column: 2;
+  grid-row: 1;
+}
+.chapter--left .chapter__visual {
+  grid-column: 2;
+  grid-row: 1;
+}
+.chapter--left .chapter__text {
+  grid-column: 1;
+  grid-row: 1;
+}
+
+.chapter__layers {
+  position: absolute;
+  inset: 0;
+  will-change: transform;
+}
+
+.chapter__img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* PPF: o lado protegido avança; a faixa de luz vai na frente */
+.chapter__wipe {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  will-change: transform;
+}
+.chapter__wipe-inner {
+  position: absolute;
+  inset: 0;
+  will-change: transform;
+}
+.chapter__band {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 50%;
+  margin-left: -25%;
+  background: linear-gradient(
+    90deg,
+    rgb(255 255 255 / 0) 0%,
+    rgb(255 255 255 / 0.05) 35%,
+    rgb(255 255 255 / 0.34) 49%,
+    rgb(255 255 255 / 0.5) 50%,
+    rgb(255 255 255 / 0.34) 51%,
+    rgb(255 255 255 / 0.05) 65%,
+    rgb(255 255 255 / 0) 100%
+  );
+  mix-blend-mode: screen;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+/* Legenda: estado antes e depois, sobre a imagem */
+.chapter__caption {
+  position: absolute;
+  z-index: 2;
+  left: clamp(1rem, 3vw, 2rem);
+  right: clamp(1rem, 3vw, 2rem);
+  bottom: clamp(1rem, 3vw, 2rem);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 1.5rem;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  line-height: 1.3;
+  text-shadow: 0 1px 12px rgb(0 0 0 / 0.65);
+}
+
+.chapter__states {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  color: rgb(244 245 246 / 0.6);
+}
+
+.chapter__states [data-on] {
+  color: var(--ink);
+}
+
+.chapter__states > span:not(.chapter__arrow) {
+  transition: color 240ms var(--ease-out);
+}
+
+.chapter__arrow {
+  width: 1.75rem;
+  height: 1px;
+  background: currentColor;
+}
+
+.chapter__note {
+  color: rgb(244 245 246 / 0.6);
+  font-weight: 400;
+}
+
+/* Texto do capítulo */
+.chapter__text {
+  padding: var(--header-h) clamp(1.5rem, 4.5vw, 4.5rem) 2rem;
+  max-width: 34rem;
+}
+
+.chapter--left .chapter__text {
+  justify-self: end;
+}
+
+.chapter__word {
+  margin: 0 0 0.75rem;
+  font-family: var(--font-display);
+  /* Cabe na coluna de texto (~30vw) qualquer que seja a palavra. */
+  font-size: min(9rem, calc(30vw / (var(--chars, 6) * 0.42)));
+  line-height: 0.82;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+.chapter__heading {
+  margin: 0 0 1.25rem;
+  font-size: clamp(1.375rem, 2.1vw, 1.875rem);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.chapter__body {
+  margin: 0 0 1rem;
+  max-width: 60ch;
+  font-size: 1rem;
+  line-height: 1.65;
+  color: var(--ink-soft);
+  text-wrap: pretty;
+}
+
+.chapter__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+  padding: 0.5rem 0;
+  font-weight: 600;
+  font-size: 0.9375rem;
+  color: var(--ink);
+  text-decoration: none;
+  border-bottom: 1px solid rgb(244 245 246 / 0.3);
+  transition:
+    border-color 160ms ease-out,
+    transform 100ms ease-out;
+}
+.chapter__cta svg {
+  width: 1rem;
+  height: 1rem;
+  transition: transform 200ms var(--ease-out);
+}
+.chapter__cta:active {
+  transform: scale(0.97);
+}
+@media (hover: hover) {
+  .chapter__cta:hover {
+    border-color: var(--red);
+  }
+  .chapter__cta:hover svg {
+    transform: translateX(3px);
+  }
+}
+
+/* Celular: imagem em cima, texto embaixo */
+@media (max-width: 720px) {
+  .chapter {
+    height: 240svh;
+  }
+
+  .chapter__stage,
+  .chapter--left .chapter__stage {
+    grid-template-columns: 1fr;
+    grid-template-rows: 48svh 1fr;
+    align-items: start;
+  }
+
+  .chapter--right .chapter__visual,
+  .chapter--left .chapter__visual {
+    grid-column: 1;
+    grid-row: 1;
+    height: 48svh;
+  }
+
+  .chapter--right .chapter__text,
+  .chapter--left .chapter__text {
+    grid-column: 1;
+    grid-row: 2;
+    justify-self: start;
+    padding: 1.25rem var(--gutter) 6rem;
+  }
+
+  .chapter__word {
+    font-size: min(4.5rem, calc(88vw / (var(--chars, 6) * 0.42)));
+    margin-bottom: 0.5rem;
+  }
+
+  .chapter__heading {
+    font-size: 1.25rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .chapter__body {
+    font-size: 0.9375rem;
+    line-height: 1.55;
+    margin-bottom: 0.5rem;
+  }
+
+  .chapter__body + .chapter__body {
+    display: none;
+  }
+
+  .chapter__note {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chapter__states > span,
+  .chapter__cta,
+  .chapter__cta svg {
+    transition: none;
+  }
+}

@@ -1,0 +1,59 @@
+---
+import { getImage } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import Gallery, { type GImg, type GalleryItem } from './Gallery';
+
+import mcBefore from '../../assets/gallery/mclaren-antes-frente.jpg';
+import mcAfter from '../../assets/gallery/mclaren-depois-frente.jpg';
+import hellcat from '../../../assets/photos/instagram/dodge-hellcat-srt-frente.jpg';
+import lucid from '../../../assets/photos/instagram/lucid-air-salao.jpg';
+import bmw from '../../../assets/photos/frames-video/ppf-bmw-330-24.jpg';
+import ferrari458 from '../../../assets/photos/ppf-ferrari-458.png';
+import cadillac from '../../../assets/photos/delete-chrome-cadillac.jpg';
+import mercedes from '../../../assets/photos/mecanica-mercedes.png';
+import somBmw from '../../../assets/photos/som-bmw-m-porta-malas.jpg';
+import somProjeto from '../../../assets/photos/som-projeto-bandfm.jpg';
+
+async function responsive(src: ImageMetadata, widths = [480, 800, 1200, 1600]): Promise<GImg> {
+  const ws = widths.filter((w) => w < src.width);
+  ws.push(Math.min(src.width, widths[widths.length - 1]));
+  const out = await Promise.all(ws.map((width) => getImage({ src, width, format: 'webp', quality: 78 })));
+  return {
+    src: out[out.length - 1].src,
+    srcSet: out.map((o, i) => `${o.src} ${ws[i]}w`).join(', '),
+    width: src.width,
+    height: src.height,
+  };
+}
+
+// Fotos reais de trabalhos da loja (site atual e Instagram).
+const list: [ImageMetadata, string, string][] = [
+  [hellcat, 'Dodge Challenger SRT Hellcat', 'Dodge Challenger SRT Hellcat cinza no estúdio, com o reflexo hexagonal no capô'],
+  [lucid, 'Lucid Air', 'Lucid Air branco no salão da Garage Nihon'],
+  [bmw, 'BMW 330 M Sport · PPF', 'BMW 330 preta depois da aplicação de PPF, no estúdio'],
+  [ferrari458, 'Ferrari 458 · PPF', 'Aplicação de PPF no capô de uma Ferrari 458 amarela'],
+  [cadillac, 'Cadillac · delete chrome', 'Cadillac preto com os cromados escurecidos, antes e depois'],
+  [mercedes, 'Mercedes-Benz · mecânica', 'Mercedes-Benz no elevador da oficina mecânica'],
+  [somBmw, 'BMW M · projeto de som', 'Porta-malas de BMW com projeto de som personalizado'],
+  [somProjeto, 'Projeto de som', 'Projeto de som automotivo com iluminação, feito na Garage Nihon'],
+];
+
+const items: GalleryItem[] = await Promise.all(
+  list.map(async ([src, caption, alt]) => ({ ...(await responsive(src)), caption, alt })),
+);
+
+const compare = {
+  before: await responsive(mcBefore, [480, 800, 1085]),
+  after: await responsive(mcAfter, [480, 800, 1085]),
+  caption: 'McLaren · PPF fosco. Arraste para comparar.',
+  alt: ['McLaren amarela de pintura brilhante, antes', 'McLaren com PPF fosco verde-limão, depois'] as [string, string],
+};
+---
+
+<section class="gallery" aria-labelledby="gallery-title">
+  <header class="gallery__head">
+    <h2 id="gallery-title" class="section-title">Trabalhos da casa</h2>
+    <p class="section-lead">Fotos reais de carros que passaram pela Garage Nihon.</p>
+  </header>
+  <Gallery client:visible compare={compare} items={items} />
+</section>

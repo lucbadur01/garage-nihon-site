@@ -1,0 +1,42 @@
+---
+import { getImage } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import ChapterScene, { type ChapterFilm, type Img } from './ChapterScene';
+
+interface Props {
+  id: string;
+  effect: 'ppf' | 'vitrificacao' | 'insulfilm';
+  side: 'left' | 'right';
+  word: string;
+  heading: string;
+  body: string[];
+  cta: { label: string; href: string };
+  before: ImageMetadata;
+  after: ImageMetadata;
+  states: [string, string];
+  alt: string;
+  note: string;
+  focus?: string;
+  /** Quadros de vídeo da Ferrari, quando existirem. Substituem as fotos. */
+  film?: ChapterFilm;
+}
+
+const { before, after, ...rest } = Astro.props;
+
+async function responsive(src: ImageMetadata): Promise<Img> {
+  const widths = [640, 960, 1280, 1600].filter((w) => w <= src.width);
+  if (!widths.includes(src.width) && src.width < 1600) widths.push(src.width);
+  const out = await Promise.all(widths.map((width) => getImage({ src, width, format: 'webp', quality: 78 })));
+  return {
+    src: out[out.length - 1].src,
+    srcSet: out.map((o, i) => `${o.src} ${widths[i]}w`).join(', '),
+    width: src.width,
+    height: src.height,
+  };
+}
+
+const beforeImg = await responsive(before);
+const afterImg = await responsive(after);
+---
+
+<ChapterScene client:visible {...rest} before={beforeImg} after={afterImg} />

@@ -1,53 +1,43 @@
 ---
-import { getImage } from 'astro:assets';
-import HeroStage, { type HeroMedia } from './HeroStage';
-import car from '../../assets/hero/bmw-330-frente.png';
+import HeroStage, { type HeroFilm } from './HeroStage';
 
-// Hoje: foto recortada do carro.
-// Para usar a sequência de quadros do vídeo (carro girando), passe `frames` com as URLs
-// dos quadros em ordem (por exemplo, arquivos em /public/hero/quadros/) e o tamanho deles.
-interface Props {
-  frames?: string[];
-  frameWidth?: number;
-  frameHeight?: number;
-}
-const { frames, frameWidth = 1920, frameHeight = 1080 } = Astro.props;
-const widths = [480, 720, 960, 1166];
-const variants = await Promise.all(
-  widths.map((width) => getImage({ src: car, width, format: 'webp', quality: 82 })),
-);
-const largest = variants[variants.length - 1];
-
-const media: HeroMedia = frames?.length
-  ? { type: 'frames', frames, width: frameWidth, height: frameHeight, alt: 'Carro girando no estúdio da Garage Nihon' }
-  : {
-  type: 'image',
-  src: largest.src,
-  srcSet: variants.map((v, i) => `${v.src} ${widths[i]}w`).join(', '),
-  sizes: '(max-width: 640px) 100vw, min(64vw, 80svh)',
-  width: car.width,
-  height: car.height,
-  alt: 'BMW 330 M Sport preta no estúdio da Garage Nihon, com o reflexo da luz hexagonal no capô',
+// Ferrari 812 Superfast girando no estúdio preto (vídeo gerado com IA, enviado pelo dono).
+// Quadros em /public/hero/ferrari: d = computador (1280 px), m = celular (854 px), mask = recorte do carro.
+// Para trocar o vídeo, gere novos quadros com os mesmos nomes (ou mude COUNT e a pasta).
+const COUNT = 108;
+const base = '/hero/ferrari';
+const n = (i: number) => `f${String(i + 1).padStart(3, '0')}`;
+const film: HeroFilm = {
+  desktop: Array.from({ length: COUNT }, (_, i) => `${base}/d/${n(i)}.webp`),
+  mobile: Array.from({ length: COUNT }, (_, i) => `${base}/m/${n(i)}.webp`),
+  masks: Array.from({ length: COUNT }, (_, i) => `${base}/mask/${n(i)}.webp`),
+  width: 1280,
+  height: 720,
+  poster: {
+    desktop: `${base}/d/${n(0)}.webp`,
+    mobile: `${base}/m/${n(0)}.webp`,
+    mask: `${base}/mask/${n(0)}.webp`,
+  },
+  alt: 'Ferrari 812 Superfast vermelha girando num estúdio preto, com o teto de luz hexagonal refletido na pintura',
 };
 ---
 
-{media.type === 'image' && (
-  <link rel="preload" as="image" imagesrcset={media.srcSet} imagesizes={media.sizes} fetchpriority="high" />
-)}
-{media.type === 'frames' && <link rel="preload" as="image" href={media.frames[0]} fetchpriority="high" />}
+<link rel="preload" as="image" href={film.poster.desktop} media="(min-aspect-ratio: 1/1)" fetchpriority="high" />
+<link rel="preload" as="image" href={film.poster.mobile} media="(max-aspect-ratio: 1/1)" fetchpriority="high" />
+<link rel="preload" as="image" href={film.poster.mask} fetchpriority="high" />
 
 <HeroStage
   client:load
   words={['PPF', 'VITRIFICAÇÃO', 'INSULFILM']}
   labels={['PPF', 'Vitrificação', 'Insulfilm']}
-  media={media}
+  film={film}
   tagline="Tudo para o seu carro. Campinas, desde 1991."
 />
 
 <style is:global>
   .hero {
     position: relative;
-    height: 320svh;
+    height: 340svh;
     background: var(--stage);
   }
 
@@ -57,28 +47,69 @@ const media: HeroMedia = frames?.length
     height: 100svh;
     overflow: hidden;
     isolation: isolate;
-    background:
-      radial-gradient(60% 38% at 50% 92%, rgb(255 255 255 / 0.07), transparent 70%),
-      var(--stage);
+    background: #050506;
   }
 
-  /* Palavra gigante, atrás do carro */
+  /* O filme: no computador cobre a tela; no celular mostra o carro inteiro. */
+  .hero__film {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: max(100vw, calc(100svh * 16 / 9));
+    aspect-ratio: 16 / 9;
+    margin-left: calc(max(100vw, calc(100svh * 16 / 9)) / -2);
+    translate: 0 -50%;
+    transform-origin: 50% 62%;
+    z-index: 0;
+    will-change: transform;
+  }
+
+  .hero__film--car {
+    z-index: 2;
+    pointer-events: none;
+  }
+
+  .hero__layer,
+  .hero__poster,
+  .hero__poster img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+
+  .hero__poster img {
+    object-fit: fill;
+  }
+
+  .hero__poster--car {
+    background-size: 100% 100%;
+    -webkit-mask-size: 100% 100%;
+    mask-size: 100% 100%;
+  }
+
+  .hero__poster[data-hidden] {
+    visibility: hidden;
+  }
+
+  /* Palavra gigante, entre o estúdio e o carro */
   .hero__words {
     position: absolute;
     inset: 0;
-    z-index: 0;
+    z-index: 1;
     pointer-events: none;
   }
 
   .hero__word {
     position: absolute;
     left: 50%;
-    top: 27%;
+    top: 31%;
     translate: -50% -50%;
     font-family: var(--font-display);
     font-weight: 400;
-    /* Cabe na largura (90vw) sem passar de ~60% da altura. Bebas Neue tem caracteres de ~0.4em. */
-    font-size: min(calc(90vw / (var(--chars) * 0.41)), 46svh);
+    /* Cabe na largura (90vw) sem passar de ~36% da altura. Bebas Neue tem caracteres de ~0.4em. */
+    font-size: min(calc(90vw / (var(--chars) * 0.41)), 36svh);
     line-height: 0.82;
     letter-spacing: -0.02em;
     white-space: nowrap;
@@ -86,32 +117,9 @@ const media: HeroMedia = frames?.length
     will-change: transform, opacity;
   }
 
-  /* Carro, na frente da palavra */
-  .hero__car {
-    position: absolute;
-    z-index: 1;
-    left: 50%;
-    bottom: 0;
-    width: min(64vw, 80svh);
-    margin-left: calc(min(64vw, 80svh) / -2);
-    transform-origin: 50% 100%;
-    will-change: transform;
-  }
-
-  .hero__car img,
-  .hero__car canvas {
-    width: 100%;
-    height: 100%;
-    user-select: none;
-    -webkit-user-select: none;
-    /* A parte de baixo some no palco escuro */
-    -webkit-mask-image: linear-gradient(to bottom, #000 72%, transparent 98%);
-    mask-image: linear-gradient(to bottom, #000 72%, transparent 98%);
-  }
-
   .hero__tagline {
     position: absolute;
-    z-index: 2;
+    z-index: 3;
     left: var(--gutter);
     bottom: clamp(1.25rem, 4svh, 2.5rem);
     margin: 0;
@@ -124,7 +132,7 @@ const media: HeroMedia = frames?.length
 
   .hero__index {
     position: absolute;
-    z-index: 2;
+    z-index: 3;
     right: var(--gutter);
     bottom: clamp(1.25rem, 4svh, 2.5rem);
     margin: 0;
@@ -171,16 +179,28 @@ const media: HeroMedia = frames?.length
     transform: scaleX(1);
   }
 
-  @media (max-width: 640px) {
-    .hero__word {
-      top: 34%;
-      font-size: min(calc(92vw / (var(--chars) * 0.41)), 44svh);
+  /* Celular em pé: o filme ocupa a largura com folga e as bordas somem no preto. */
+  @media (max-aspect-ratio: 1/1) {
+    .hero__film {
+      width: 150vw;
+      margin-left: -75vw;
+      top: 58%;
+      -webkit-mask-image: linear-gradient(to right, transparent, #000 14%, #000 86%, transparent),
+        linear-gradient(to bottom, transparent, #000 12%, #000 82%, transparent);
+      -webkit-mask-composite: source-in;
+      mask-image: linear-gradient(to right, transparent, #000 14%, #000 86%, transparent),
+        linear-gradient(to bottom, transparent, #000 12%, #000 82%, transparent);
+      mask-composite: intersect;
     }
 
-    .hero__car {
-      width: 108vw;
-      margin-left: -54vw;
-      bottom: 9svh;
+    .hero__film--car {
+      -webkit-mask-image: none;
+      mask-image: none;
+    }
+
+    .hero__word {
+      top: 44%;
+      font-size: min(calc(92vw / (var(--chars) * 0.41)), 30svh);
     }
 
     .hero__tagline {

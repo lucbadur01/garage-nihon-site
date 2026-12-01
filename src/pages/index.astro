@@ -1,9 +1,61 @@
 ---
+import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import Header from '../components/Header.astro';
 import Hero from '../components/hero/Hero.astro';
+import Chapter from '../components/chapters/Chapter.astro';
+import Proof from '../components/Proof.astro';
+import Process from '../components/process/Process';
+import Gallery from '../components/gallery/Gallery.astro';
+import Reviews from '../components/reviews/Reviews';
 import WhatsAppIcon from '../components/WhatsAppIcon.astro';
 import { ADDRESS, HOURS, WHATSAPP_DISPLAY, whatsappUrl } from '../lib/contact';
+
+import '../styles/chapters.css';
+import '../styles/sections.css';
+
+import ppfBefore from '../assets/chapters/ppf-exposto.jpg';
+import ppfAfter from '../assets/chapters/ppf-protegido.jpg';
+import vitBefore from '../assets/chapters/vitrificacao-raso.jpg';
+import vitAfter from '../assets/chapters/vitrificacao-profundo.jpg';
+import insBefore from '../assets/chapters/insulfilm-claro.jpg';
+import insAfter from '../assets/chapters/insulfilm-escuro.jpg';
+import fachada from '../../assets/photos/instagram/fachada-loja-2026.jpg';
+
+// Passos do atendimento, confirmados pelo dono.
+const steps = [
+  { title: 'WhatsApp', text: 'Você conta o que o carro precisa e combina a visita.' },
+  {
+    title: 'Avaliação do carro',
+    text: 'Os profissionais de cada setor avaliam a pintura, os vidros e a mecânica e recomendam o que é necessário.',
+  },
+  {
+    title: 'Proposta com garantia',
+    text: 'Você recebe as opções de solução e a garantia de cada uma antes de fechar.',
+  },
+  {
+    title: 'Aplicação em setor exclusivo',
+    text: 'Cada serviço é feito no seu próprio setor, com produtos de procedência.',
+  },
+  { title: 'Entrega', text: 'Seu carro volta para você protegido e pronto para rodar.' },
+];
+
+// Avaliações reais do Google, publicadas no site atual, com o nome como aparece no Google.
+const reviews = [
+  { text: 'Ótima loja, uma grande variedade de carros e de acessórios para carros!', name: 'Renan Bonfá' },
+  {
+    text: 'Pessoal espetacular. São mágicos. São sem dúvidas os melhores para tratar da estética do carro. Sou cliente há mais de 6 anos e sempre resolveram meus problemas de forma surpreendente. Parabéns',
+    name: 'C. Passos',
+  },
+  {
+    text: 'Me recomendaram a loja para fazer manutenção no meu carro e fui surpreendida pelo ótimo atendimento prestador. Super atencioso, gentil, simpático, soube explicar todas minhas dúvidas. Senti segurança e confiei no serviço. Estou super satisfeita! Recomendo!! A Nihon é TOP 👏🏻👏🏻👏🏻',
+    name: 'Brenda Morais',
+  },
+  {
+    text: 'Uma maravilha de loja de acessórios automotivos. Gostei muito do atendimento, falei com Arthur e ele foi super atencioso! E fiquei muito satisfeito com o serviço prestado que foi a instalação do retrovisor com câmera traseira e frontal e acesso pelo celular! Local super indicado!',
+    name: 'Carlos Henrique Roque',
+  },
+];
 ---
 
 <Base
@@ -14,89 +66,142 @@ import { ADDRESS, HOURS, WHATSAPP_DISPLAY, whatsappUrl } from '../lib/contact';
   <main>
     <Hero />
 
-    <!-- Os capítulos (PPF, vitrificação, insulfilm, marcas, processo, galeria, avaliações) entram aqui na próxima etapa. -->
+    <Chapter
+      id="ppf"
+      effect="ppf"
+      side="right"
+      word="PPF"
+      heading="A película que protege sem aparecer."
+      body={[
+        'Película de poliuretano termoestável e auto regenerativa, aplicada sobre a pintura. Protege contra pequenos arranhões, sujeira e dejetos de pássaros.',
+        'PPF total ou parcial: capô, para-lamas, teto e portas. Aplicador autorizado 3M.',
+      ]}
+      cta={{ label: 'Orçamento de PPF', href: whatsappUrl('PPF') }}
+      before={ppfBefore}
+      after={ppfAfter}
+      states={['Pintura exposta', 'Pintura protegida']}
+      alt="Capô preto com o reflexo da luz hexagonal do estúdio, depois da aplicação de PPF"
+      note="Simulação sobre foto real da loja"
+    />
+
+    <Chapter
+      id="vitrificacao"
+      effect="vitrificacao"
+      side="left"
+      word="Vitrificação"
+      heading="Brilho com profundidade."
+      body={[
+        'Vitrificação 9H e 10H com revestimento cerâmico: proteção, hidro repelência e brilho que dura, na pintura e nos vidros.',
+        'Detailer certificado GYEON e revestimento cerâmico Dimension com tecnologia UV Control.',
+      ]}
+      cta={{ label: 'Orçamento de vitrificação', href: whatsappUrl('vitrificação') }}
+      before={vitBefore}
+      after={vitAfter}
+      states={['Reflexo raso', 'Reflexo profundo']}
+      alt="Dodge Challenger SRT Hellcat cinza com o reflexo nítido da luz hexagonal no capô"
+      note="Simulação sobre foto real da loja"
+      focus="50% 40%"
+    />
+
+    <Chapter
+      id="insulfilm"
+      effect="insulfilm"
+      side="right"
+      word="Insulfilm"
+      heading="O calor fica do lado de fora."
+      body={[
+        'Películas 3M com tecnologia nano cerâmica: reduzem o calor, rejeitam os raios infravermelhos e são recomendadas pela Skin Cancer Foundation.',
+        'Aplicação em setor exclusivo, dentro dos limites de transparência da Resolução CONTRAN nº 960/2022.',
+      ]}
+      cta={{ label: 'Orçamento de insulfilm', href: whatsappUrl('insulfilm') }}
+      before={insBefore}
+      after={insAfter}
+      states={['Vidro sem película', 'Vidro com película']}
+      alt="Lucid Air branco no salão da loja com os vidros escurecidos pela película"
+      note="Simulação sobre foto real da loja"
+      focus="45% 50%"
+    />
+
+    <Proof />
+
+    <section class="process" aria-labelledby="process-title">
+      <header class="process__head">
+        <h2 id="process-title" class="section-title">Do WhatsApp à entrega</h2>
+        <p class="section-lead">Como funciona o atendimento, do primeiro contato até o carro de volta.</p>
+      </header>
+      <Process client:visible steps={steps} />
+    </section>
+
+    <Gallery />
+
+    <section class="reviews" aria-label="Avaliações de clientes no Google">
+      <Reviews client:visible reviews={reviews} />
+    </section>
 
     <section class="close" aria-labelledby="close-title">
-      <h2 id="close-title" class="close__title">Seu carro nas melhores mãos.</h2>
-      <a class="btn close__cta" href={whatsappUrl()} target="_blank" rel="noopener" data-close-cta>
-        <WhatsAppIcon />
-        <span>Pedir orçamento no WhatsApp</span>
-      </a>
-      <dl class="close__info">
-        <div>
-          <dt>Endereço</dt>
-          <dd>
-            <a href={ADDRESS.mapUrl} target="_blank" rel="noopener">
-              {ADDRESS.street} · {ADDRESS.district}<br />{ADDRESS.city}
-            </a>
-          </dd>
-        </div>
-        <div>
-          <dt>Horário</dt>
-          <dd>
-            {HOURS.map((h) => (
-              <span class="close__hours">{h.days}: {h.time}</span>
-            ))}
-          </dd>
-        </div>
-        <div>
-          <dt>WhatsApp</dt>
-          <dd><a href={whatsappUrl()} target="_blank" rel="noopener">{WHATSAPP_DISPLAY}</a></dd>
-        </div>
-      </dl>
+      <div class="close__photo">
+        <Image
+          src={fachada}
+          alt="Fachada da Garage Nihon na Av. Brasil, em Campinas, com o letreiro Tudo para o seu carro"
+          widths={[640, 960, 1125]}
+          sizes="100vw"
+          loading="lazy"
+        />
+      </div>
+      <div class="close__content">
+        <h2 id="close-title" class="close__title">Seu carro nas melhores mãos.</h2>
+        <a class="btn close__cta" href={whatsappUrl()} target="_blank" rel="noopener" data-close-cta>
+          <WhatsAppIcon />
+          <span>Pedir orçamento no WhatsApp</span>
+        </a>
+        <dl class="close__info">
+          <div>
+            <dt>Endereço</dt>
+            <dd>
+              <a href={ADDRESS.mapUrl} target="_blank" rel="noopener">
+                {ADDRESS.street} · {ADDRESS.district}<br />{ADDRESS.city}
+              </a>
+            </dd>
+          </div>
+          <div>
+            <dt>Horário</dt>
+            <dd>
+              {HOURS.map((h) => <span class="close__hours">{h.days}: {h.time}</span>)}
+            </dd>
+          </div>
+          <div>
+            <dt>WhatsApp</dt>
+            <dd><a href={whatsappUrl()} target="_blank" rel="noopener">{WHATSAPP_DISPLAY}</a></dd>
+          </div>
+        </dl>
+      </div>
     </section>
   </main>
+
+  <footer class="site-footer">
+    <p>© 2026 Garage Nihon · NOVA NB COMERCIO DE PEÇAS EIRELLI – ME · CNPJ 27.112.266/0001-82</p>
+    <ul aria-label="Redes sociais">
+      <li><a href="https://www.instagram.com/garagenihon/" target="_blank" rel="noopener">Instagram</a></li>
+      <li><a href="https://www.facebook.com/garagenihon" target="_blank" rel="noopener">Facebook</a></li>
+      <li><a href="https://www.youtube.com/channel/UCfKv1n_E9FK94gdk2pl-nMw" target="_blank" rel="noopener">YouTube</a></li>
+    </ul>
+  </footer>
+
+  <script>
+    // Entradas suaves para os elementos marcados com data-reveal (sem React).
+    const els = document.querySelectorAll<HTMLElement>('[data-reveal]');
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) {
+          if (e.isIntersecting) {
+            e.target.classList.add('is-in');
+            io.unobserve(e.target);
+          }
+        }
+      },
+      { rootMargin: '0px 0px -12% 0px' },
+    );
+    document.documentElement.classList.add('js-reveal');
+    els.forEach((el) => io.observe(el));
+  </script>
 </Base>
-
-<style>
-  .close {
-    padding: clamp(5rem, 14vw, 10rem) var(--gutter) calc(clamp(4rem, 10vw, 7rem) + env(safe-area-inset-bottom));
-    background: var(--stage-raised);
-  }
-
-  .close__title {
-    margin: 0 0 2rem;
-    font-family: var(--font-display);
-    font-weight: 400;
-    font-size: clamp(3rem, 9vw, 7.5rem);
-    line-height: 0.9;
-    letter-spacing: -0.02em;
-    text-wrap: balance;
-  }
-
-  .close__cta {
-    min-height: 3.5rem;
-    padding: 0 1.75rem;
-    font-size: 1.0625rem;
-  }
-
-  .close__info {
-    margin: clamp(3rem, 7vw, 5rem) 0 0;
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
-    gap: 2rem;
-    max-width: 60rem;
-  }
-
-  .close__info dt {
-    font-size: 0.8125rem;
-    font-weight: 600;
-    color: var(--ink-faint);
-    margin-bottom: 0.4rem;
-  }
-
-  .close__info dd {
-    margin: 0;
-    font-weight: 500;
-    color: var(--ink);
-  }
-
-  .close__info a {
-    text-decoration-color: rgb(244 245 246 / 0.35);
-    text-underline-offset: 0.2em;
-  }
-
-  .close__hours {
-    display: block;
-  }
-</style>

@@ -38,6 +38,11 @@ FORM: filme de scroll com cenas fixas (pinned scrollytelling). seed: none (pinne
 
 FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance
 
+## Mídia atual (01/12/2026)
+
+- **Hero:** quadros do vídeo da Ferrari 812 Superfast girando, em `public/hero/ferrari/`. Para trocar o vídeo, gere quadros com os mesmos nomes ou ajuste `COUNT` em `src/components/hero/Hero.astro`.
+- **Capítulos:** por enquanto usam fotos reais da loja, com o "antes" simulado a partir da própria foto e a legenda "Simulação sobre foto real da loja". Quando chegarem os vídeos da Ferrari de cada capítulo, passe `film={{ desktop: [...], mobile: [...] }}` para o `<Chapter>` em `src/pages/index.astro`. O scroll passa a avançar os quadros e o resto do capítulo não muda.
+
 ## Build
 
 Code-led: não há geração de imagem nesta sessão. Movimento com springs sem quique na interface e quique só após gesto com impulso. Animação só em transform e opacity. Botão pressionado em scale(0.97) por 100 ms. Com movimento reduzido, cada cena vira esmaecer. Mobile primeiro e leve no 4G.
