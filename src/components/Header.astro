@@ -6,7 +6,7 @@ import { whatsappUrl } from '../lib/contact';
 ---
 
 <header class="site-header">
-  <a class="site-header__brand" href="/" aria-label="Garage Nihon, página inicial">
+  <a class="site-header__brand" href={import.meta.env.BASE_URL} aria-label="Garage Nihon, página inicial">
     <!-- Logo exatamente como no site atual -->
     <Image src={logo} alt="Garage Nihon" width={190} height={30} densities={[1, 2]} loading="eager" />
   </a>

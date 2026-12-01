@@ -5,7 +5,7 @@ import HeroStage, { type HeroFilm } from './HeroStage';
 // Quadros em /public/hero/ferrari: d = computador (1280 px), m = celular (854 px), mask = recorte do carro.
 // Para trocar o vídeo, gere novos quadros com os mesmos nomes (ou mude COUNT e a pasta).
 const COUNT = 108;
-const base = '/hero/ferrari';
+const base = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/hero/ferrari`;
 const n = (i: number) => `f${String(i + 1).padStart(3, '0')}`;
 const film: HeroFilm = {
   desktop: Array.from({ length: COUNT }, (_, i) => `${base}/d/${n(i)}.webp`),
