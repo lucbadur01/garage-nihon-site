@@ -1,31 +1,28 @@
 import { useRef } from 'react';
-import { motion, useReducedMotion, useScroll, useSpring, useTransform } from 'motion/react';
+import { motion, useReducedMotion, useScroll, useTransform, type MotionValue } from 'motion/react';
 
 type Step = { title: string; text: string };
 
 /**
- * Etapas do atendimento. A linha vermelha cresce com o scroll e cada etapa entra
- * quando a linha chega nela. Tudo preso ao scroll: volta junto se a pessoa sobe.
+ * Etapas do atendimento em cartões empilhados: cada cartão fica preso no topo e,
+ * quando os próximos passam por cima, ele diminui e escurece um pouco.
+ * Preso ao scroll, então volta junto se a pessoa sobe.
  */
 export default function Process({ steps }: { steps: Step[] }) {
   const ref = useRef<HTMLOListElement>(null);
   const reduce = useReducedMotion() ?? false;
-  const { scrollYProgress } = useScroll({ target: ref, offset: ['start 75%', 'end 55%'] });
-  const line = useSpring(scrollYProgress, { stiffness: 260, damping: 40, mass: 0.4 });
+  const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end end'] });
 
   return (
-    <ol ref={ref} className="process__list">
-      <span className="process__rail" aria-hidden="true">
-        <motion.span className="process__fill" style={{ scaleY: reduce ? scrollYProgress : line }} />
-      </span>
+    <ol ref={ref} className="stack">
       {steps.map((s, i) => (
-        <StepItem key={s.title} step={s} index={i} count={steps.length} progress={scrollYProgress} reduce={reduce} />
+        <Card key={s.title} step={s} index={i} count={steps.length} progress={scrollYProgress} reduce={reduce} />
       ))}
     </ol>
   );
 }
 
-function StepItem({
+function Card({
   step,
   index,
   count,
@@ -35,28 +32,26 @@ function StepItem({
   step: Step;
   index: number;
   count: number;
-  progress: ReturnType<typeof useScroll>['scrollYProgress'];
+  progress: MotionValue<number>;
   reduce: boolean;
 }) {
-  const at = index / Math.max(1, count - 1);
-  const from = Math.max(0, at - 0.14);
-  const to = Math.min(1, Math.max(at, from + 0.04));
-  const opacity = useTransform(progress, [0, from, to, 1], [0.18, 0.18, 1, 1]);
-  const x = useTransform(progress, [0, from, to, 1], reduce ? [0, 0, 0, 0] : [-14, -14, 0, 0]);
-  const dot = useTransform(progress, [0, from, to, 1], [0, 0, 1, 1]);
+  const start = index / count;
+  const depth = count - 1 - index; // quantos cartões ainda vão passar por cima
+  const scale = useTransform(progress, [0, start, 1], reduce ? [1, 1, 1] : [1, 1, 1 - depth * 0.035]);
+  const shade = useTransform(progress, [0, start, 1], [0, 0, Math.min(0.6, depth * 0.14)]);
 
   return (
-    <motion.li className="process__step" style={{ opacity, x }}>
-      <span className="process__marker" aria-hidden="true">
-        <motion.span className="process__dot" style={{ opacity: dot }} />
-      </span>
-      <span className="process__num" aria-hidden="true">
-        {String(index + 1).padStart(2, '0')}
-      </span>
-      <div>
-        <h3 className="process__title">{step.title}</h3>
-        <p className="process__text">{step.text}</p>
-      </div>
-    </motion.li>
+    <li className="stack__item" style={{ ['--i' as string]: index }}>
+      <motion.article className="stack__card" style={{ scale }}>
+        <span className="stack__num" aria-hidden="true">
+          {String(index + 1).padStart(2, '0')}
+        </span>
+        <div className="stack__body">
+          <h3 className="stack__title">{step.title}</h3>
+          <p className="stack__text">{step.text}</p>
+        </div>
+        <motion.span className="stack__shade" style={{ opacity: shade }} aria-hidden="true" />
+      </motion.article>
+    </li>
   );
 }

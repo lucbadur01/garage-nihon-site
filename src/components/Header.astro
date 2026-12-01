@@ -5,15 +5,30 @@ import WhatsAppIcon from './WhatsAppIcon.astro';
 import { whatsappUrl } from '../lib/contact';
 ---
 
-<header class="site-header">
-  <a class="site-header__brand" href={import.meta.env.BASE_URL} aria-label="Garage Nihon, página inicial">
-    <!-- Logo exatamente como no site atual -->
-    <Image src={logo} alt="Garage Nihon" width={190} height={30} densities={[1, 2]} loading="eager" />
-  </a>
-  <a class="btn site-header__cta" href={whatsappUrl()} target="_blank" rel="noopener" aria-label="Pedir orçamento no WhatsApp">
-    <WhatsAppIcon />
-    <span>Orçamento</span>
-  </a>
+<!-- Desfoque progressivo nas bordas da tela: o conteúdo some suave sob o cabeçalho e na base -->
+<div class="edge-blur edge-blur--top" aria-hidden="true">
+  <i></i><i></i><i></i><i></i><i></i>
+</div>
+<div class="edge-blur edge-blur--bottom" aria-hidden="true">
+  <i></i><i></i><i></i><i></i><i></i>
+</div>
+
+<header class="site-header" data-header>
+  <nav class="pill" aria-label="Principal">
+    <a class="pill__brand" href={import.meta.env.BASE_URL} aria-label="Garage Nihon, página inicial">
+      <!-- Logo exatamente como no site atual -->
+      <Image src={logo} alt="Garage Nihon" width={150} height={24} densities={[1, 2]} loading="eager" />
+    </a>
+    <ul class="pill__links">
+      <li><a href="#servicos"><span class="roll"><span data-text="Serviços">Serviços</span></span></a></li>
+      <li><a href="#trabalhos"><span class="roll"><span data-text="Trabalhos">Trabalhos</span></span></a></li>
+      <li><a href="#contato"><span class="roll"><span data-text="Contato">Contato</span></span></a></li>
+    </ul>
+    <a class="btn pill__cta" href={whatsappUrl()} target="_blank" rel="noopener" aria-label="Pedir orçamento no WhatsApp">
+      <WhatsAppIcon />
+      <span class="roll"><span data-text="Orçamento">Orçamento</span></span>
+    </a>
+  </nav>
 </header>
 
 <a class="btn mobile-cta" href={whatsappUrl()} target="_blank" rel="noopener" data-mobile-cta tabindex="-1" aria-hidden="true">
@@ -22,40 +37,40 @@ import { whatsappUrl } from '../lib/contact';
 </a>
 
 <script>
-  // A barra fixa do celular aparece quando o hero termina
-  // e some enquanto o botão grande do fechamento está na tela.
+  // Pílula ganha fundo depois que a página começa a rolar.
+  const header = document.querySelector<HTMLElement>('[data-header]');
+  // Barra fixa do celular: aparece depois da abertura e some quando o botão do fechamento está na tela.
   const cta = document.querySelector<HTMLElement>('[data-mobile-cta]');
-  const hero = document.querySelector<HTMLElement>('.hero');
   const closeCta = document.querySelector<HTMLElement>('[data-close-cta]');
-  if (cta && hero) {
-    let shown = false;
-    let ticking = false;
-    const update = () => {
-      ticking = false;
-      const vh = window.innerHeight;
-      const heroDone = hero.getBoundingClientRect().bottom <= vh * 1.02;
-      let closeInView = false;
-      if (closeCta) {
-        const r = closeCta.getBoundingClientRect();
-        closeInView = r.top < vh && r.bottom > 0;
-      }
-      const next = heroDone && !closeInView;
-      if (next === shown) return;
-      shown = next;
-      cta.toggleAttribute('data-visible', next);
-      cta.setAttribute('aria-hidden', String(!next));
-      cta.tabIndex = next ? 0 : -1;
-    };
-    const onScroll = () => {
-      if (!ticking) {
-        ticking = true;
-        requestAnimationFrame(update);
-      }
-    };
-    window.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('resize', onScroll, { passive: true });
-    update();
-  }
+  let ticking = false;
+  let shown = false;
+  const update = () => {
+    ticking = false;
+    const y = window.scrollY;
+    header?.toggleAttribute('data-solid', y > 24);
+    if (!cta) return;
+    const vh = window.innerHeight;
+    let closeInView = false;
+    if (closeCta) {
+      const r = closeCta.getBoundingClientRect();
+      closeInView = r.top < vh && r.bottom > 0;
+    }
+    const next = y > vh * 1.2 && !closeInView;
+    if (next === shown) return;
+    shown = next;
+    cta.toggleAttribute('data-visible', next);
+    cta.setAttribute('aria-hidden', String(!next));
+    cta.tabIndex = next ? 0 : -1;
+  };
+  const onScroll = () => {
+    if (!ticking) {
+      ticking = true;
+      requestAnimationFrame(update);
+    }
+  };
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll, { passive: true });
+  update();
 </script>
 
 <style>
@@ -63,27 +78,71 @@ import { whatsappUrl } from '../lib/contact';
     position: fixed;
     z-index: 50;
     inset: 0 0 auto 0;
-    height: var(--header-h);
-    padding: 0 var(--gutter);
+    padding: 0.75rem var(--gutter);
     display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 1rem;
+    justify-content: center;
     pointer-events: none;
   }
 
-  .site-header > * {
+  .pill {
     pointer-events: auto;
+    width: min(100%, 72rem);
+    height: 3.25rem;
+    padding: 0 0.375rem 0 1.125rem;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: 1rem;
+    border-radius: 999px;
+    border: 1px solid transparent;
+    transition:
+      background-color 400ms var(--ease-out),
+      border-color 400ms var(--ease-out),
+      backdrop-filter 400ms var(--ease-out);
   }
 
-  .site-header__brand {
-    display: block;
+  [data-solid] .pill {
+    background: rgb(10 12 15 / 0.62);
+    border-color: rgb(244 245 246 / 0.08);
+    -webkit-backdrop-filter: blur(18px) saturate(140%);
+    backdrop-filter: blur(18px) saturate(140%);
+  }
+
+  .pill__brand {
     line-height: 0;
+    justify-self: start;
   }
 
-  .site-header__brand img {
-    width: clamp(132px, 14vw, 190px);
+  .pill__brand img {
+    width: clamp(120px, 11vw, 150px);
     height: auto;
+  }
+
+  .pill__links {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    gap: 1.75rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+  }
+
+  .pill__links a {
+    color: var(--ink-soft);
+    text-decoration: none;
+    transition: color 200ms ease-out;
+  }
+
+  @media (hover: hover) {
+    .pill__links a:hover {
+      color: var(--ink);
+    }
+  }
+
+  .pill__cta {
+    justify-self: end;
+    min-height: 2.5rem;
   }
 
   .mobile-cta {
@@ -117,12 +176,75 @@ import { whatsappUrl } from '../lib/contact';
   }
 
   @media (max-width: 720px) {
-    .site-header__cta span {
+    .pill {
+      grid-template-columns: 1fr auto;
+      padding-left: 1rem;
+    }
+    .pill__links {
       display: none;
     }
-    .site-header__cta {
-      width: 2.75rem;
+    .pill__cta {
+      width: 2.5rem;
       padding: 0;
+    }
+    .pill__cta .roll {
+      display: none;
+    }
+  }
+
+  /* Desfoque progressivo: camadas com blur crescente, cada uma mascarada numa faixa */
+  .edge-blur {
+    position: fixed;
+    z-index: 40;
+    left: 0;
+    right: 0;
+    pointer-events: none;
+  }
+
+  .edge-blur--top {
+    top: 0;
+    height: 5.5rem;
+  }
+
+  .edge-blur--bottom {
+    bottom: 0;
+    height: 4.5rem;
+  }
+
+  .edge-blur i {
+    position: absolute;
+    inset: 0;
+  }
+
+  .edge-blur--top i {
+    -webkit-mask-image: linear-gradient(to top, transparent var(--a), #000 var(--b));
+    mask-image: linear-gradient(to top, transparent var(--a), #000 var(--b));
+  }
+
+  .edge-blur--bottom i {
+    -webkit-mask-image: linear-gradient(to bottom, transparent var(--a), #000 var(--b));
+    mask-image: linear-gradient(to bottom, transparent var(--a), #000 var(--b));
+  }
+
+  .edge-blur i:nth-child(1) { --a: 0%; --b: 20%; backdrop-filter: blur(0.5px); -webkit-backdrop-filter: blur(0.5px); }
+  .edge-blur i:nth-child(2) { --a: 20%; --b: 40%; backdrop-filter: blur(1px); -webkit-backdrop-filter: blur(1px); }
+  .edge-blur i:nth-child(3) { --a: 40%; --b: 60%; backdrop-filter: blur(2px); -webkit-backdrop-filter: blur(2px); }
+  .edge-blur i:nth-child(4) { --a: 60%; --b: 80%; backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); }
+  .edge-blur i:nth-child(5) { --a: 80%; --b: 100%; backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+
+  @media (max-width: 720px) {
+    .edge-blur--bottom {
+      display: none;
+    }
+  }
+
+  @media (prefers-reduced-transparency: reduce) {
+    .edge-blur {
+      display: none;
+    }
+    [data-solid] .pill {
+      background: var(--stage-raised);
+      backdrop-filter: none;
     }
   }
 

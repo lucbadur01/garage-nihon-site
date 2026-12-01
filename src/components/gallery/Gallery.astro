@@ -50,9 +50,9 @@ const compare = {
 };
 ---
 
-<section class="gallery" aria-labelledby="gallery-title">
+<section class="gallery" id="trabalhos" aria-labelledby="gallery-title">
   <header class="gallery__head">
-    <h2 id="gallery-title" class="section-title">Trabalhos da casa</h2>
+    <h2 id="gallery-title" class="section-title" data-split>Trabalhos da casa</h2>
     <p class="section-lead">Fotos reais de carros que passaram pela Garage Nihon.</p>
   </header>
   <Gallery client:visible compare={compare} items={items} />

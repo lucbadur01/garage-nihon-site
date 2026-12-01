@@ -1,0 +1,460 @@
+---
+import { getImage } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import FilmStage, { type FilmChapter, type FilmImg } from './FilmStage';
+import { whatsappUrl } from '../../lib/contact';
+
+import ppfBefore from '../../assets/chapters/ppf-exposto.jpg';
+import ppfAfter from '../../assets/chapters/ppf-protegido.jpg';
+import vitBefore from '../../assets/chapters/vitrificacao-raso.jpg';
+import vitAfter from '../../assets/chapters/vitrificacao-profundo.jpg';
+import insBefore from '../../assets/chapters/insulfilm-claro.jpg';
+import insAfter from '../../assets/chapters/insulfilm-escuro.jpg';
+
+// Ferrari 812 Superfast girando (vídeo enviado pelo dono), em quadros: d = computador, m = celular, mask = recorte do carro.
+const COUNT = 108;
+const base = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/hero/ferrari`;
+const n = (i: number) => `f${String(i + 1).padStart(3, '0')}`;
+const ferrari = {
+  desktop: Array.from({ length: COUNT }, (_, i) => `${base}/d/${n(i)}.webp`),
+  mobile: Array.from({ length: COUNT }, (_, i) => `${base}/m/${n(i)}.webp`),
+  masks: Array.from({ length: COUNT }, (_, i) => `${base}/mask/${n(i)}.webp`),
+  poster: `${base}/d/${n(0)}.webp`,
+  posterMobile: `${base}/m/${n(0)}.webp`,
+  alt: 'Ferrari 812 Superfast vermelha girando num estúdio preto, com o teto de luz hexagonal refletido na pintura',
+};
+
+async function pair(src: ImageMetadata): Promise<FilmImg> {
+  const [d, m] = await Promise.all([
+    getImage({ src, width: Math.min(1600, src.width), format: 'webp', quality: 80 }),
+    getImage({ src, width: Math.min(900, src.width), format: 'webp', quality: 76 }),
+  ]);
+  return { d: d.src, m: m.src };
+}
+
+const chapters: FilmChapter[] = [
+  {
+    id: 'ppf',
+    label: '01 · PPF',
+    word: 'PPF',
+    title: ['A película que', 'protege sem aparecer.'],
+    text: 'Poliuretano termoestável e auto regenerativo sobre a pintura: protege contra pequenos arranhões, sujeira e dejetos de pássaros. Total ou parcial. Aplicador autorizado 3M.',
+    cta: { label: 'Orçamento de PPF', href: whatsappUrl('PPF') },
+    effect: 'ppf',
+    before: await pair(ppfBefore),
+    after: await pair(ppfAfter),
+    states: ['Pintura exposta', 'Pintura protegida'],
+    focusX: 0.6,
+    note: 'Simulação sobre foto real da loja',
+  },
+  {
+    id: 'vitrificacao',
+    label: '02 · Vitrificação',
+    word: 'Vitrificação',
+    title: ['Brilho com', 'profundidade.'],
+    text: 'Vitrificação 9H e 10H com revestimento cerâmico: proteção, hidro repelência e brilho que dura, na pintura e nos vidros. Detailer certificado GYEON.',
+    cta: { label: 'Orçamento de vitrificação', href: whatsappUrl('vitrificação') },
+    effect: 'vitrificacao',
+    before: await pair(vitBefore),
+    after: await pair(vitAfter),
+    states: ['Reflexo raso', 'Reflexo profundo'],
+    focusX: 0.5,
+    note: 'Simulação sobre foto real da loja',
+  },
+  {
+    id: 'insulfilm',
+    label: '03 · Insulfilm',
+    word: 'Insulfilm',
+    title: ['O calor fica', 'do lado de fora.'],
+    text: 'Películas 3M com tecnologia nano cerâmica: reduzem o calor e rejeitam os raios infravermelhos. Aplicação em setor exclusivo, dentro da Resolução CONTRAN nº 960/2022.',
+    cta: { label: 'Orçamento de insulfilm', href: whatsappUrl('insulfilm') },
+    effect: 'insulfilm',
+    before: await pair(insBefore),
+    after: await pair(insAfter),
+    states: ['Vidro sem película', 'Vidro com película'],
+    focusX: 0.45,
+    note: 'Simulação sobre foto real da loja',
+  },
+];
+---
+
+<link rel="preload" as="image" href={ferrari.poster} fetchpriority="high" />
+
+<FilmStage
+  client:load
+  ferrari={ferrari}
+  intro={{
+    left: 'GARAGE',
+    right: 'NIHON',
+    lead: 'PPF, vitrificação, insulfilm, estética e mecânica. Campinas, desde 1991.',
+    cta: { label: 'Pedir orçamento', href: whatsappUrl() },
+  }}
+  orbit={{
+    label: 'Centro automotivo completo',
+    title: ['Tudo para', 'o seu carro.'],
+    text: 'Estética, películas, PPF, mecânica, som e performance num só lugar, com as marcas que você conhece.',
+    word: 'NIHON',
+  }}
+  chapters={chapters}
+/>
+
+<style is:global>
+  .film {
+    position: relative;
+    background: #050506;
+  }
+
+  .film__stage {
+    position: sticky;
+    top: 0;
+    height: 100svh;
+    overflow: hidden;
+    isolation: isolate;
+    background: var(--stage);
+  }
+
+  /* Janela da Ferrari: começa do tamanho da miniatura (clip-path vem do JS) */
+  .film__ferrari {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: #050506;
+    clip-path: inset(50% 50% 50% 50% round 10px);
+    will-change: clip-path;
+  }
+
+  .film__poster,
+  .film__layer {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  .film__poster {
+    object-fit: cover;
+  }
+
+  .film__bigword {
+    position: absolute;
+    left: 50%;
+    top: 40%;
+    z-index: 1;
+    font-family: var(--font-display);
+    font-size: min(40vw, 50svh);
+    line-height: 0.8;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    will-change: transform, opacity;
+  }
+
+  .film__ferrari canvas:last-of-type {
+    z-index: 2;
+  }
+
+  .film__chapters {
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+  }
+
+  /* Sombra para a legenda ler bem sobre qualquer imagem */
+  .film__shade {
+    position: absolute;
+    inset: 0;
+    z-index: 4;
+    pointer-events: none;
+    opacity: 0;
+    background:
+      linear-gradient(to top, rgb(6 7 9 / 0.86) 0%, rgb(6 7 9 / 0.45) 28%, rgb(6 7 9 / 0) 55%),
+      linear-gradient(to bottom, rgb(6 7 9 / 0.45) 0%, rgb(6 7 9 / 0) 18%);
+  }
+
+  /* Abertura: GARAGE [Ferrari] NIHON */
+  .film__title {
+    position: absolute;
+    z-index: 5;
+    left: 0;
+    right: 0;
+    top: 50%;
+    translate: 0 -58%;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(0.75rem, 2vw, 2rem);
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: clamp(4.5rem, 15vw, 15rem);
+    line-height: 0.8;
+    letter-spacing: -0.02em;
+    pointer-events: none;
+  }
+
+  .film__word {
+    display: block;
+    will-change: transform, opacity;
+  }
+
+  .film__thumb {
+    display: block;
+    flex: none;
+    width: clamp(7rem, 21vw, 22rem);
+    aspect-ratio: 16 / 10;
+  }
+
+  .film__intro-foot {
+    position: absolute;
+    z-index: 5;
+    left: 50%;
+    bottom: clamp(2rem, 9svh, 6rem);
+    translate: -50% 0;
+    width: min(32rem, calc(100% - 2 * var(--gutter)));
+    display: grid;
+    justify-items: center;
+    gap: 1.25rem;
+    text-align: center;
+  }
+
+  .film__intro-foot p {
+    margin: 0;
+    color: var(--ink-soft);
+    font-size: clamp(0.9375rem, 1.2vw, 1.0625rem);
+    line-height: 1.55;
+    text-wrap: balance;
+  }
+
+  /* Legendas: entram linha a linha, saindo de trás de uma linha invisível */
+  .cap {
+    position: absolute;
+    z-index: 6;
+    left: var(--gutter);
+    bottom: clamp(1.75rem, 7svh, 4.5rem);
+    width: min(36rem, calc(100% - 2 * var(--gutter)));
+    pointer-events: none;
+  }
+
+  .cap[data-on] {
+    pointer-events: auto;
+  }
+
+  .cap__line {
+    display: block;
+    overflow: hidden;
+    padding-bottom: 0.06em;
+  }
+
+  .cap__line > span {
+    display: block;
+    opacity: 0;
+    transform: translateY(115%);
+    transition:
+      transform 900ms var(--ease-out),
+      opacity 500ms var(--ease-out);
+    transition-delay: calc(var(--i, 0) * 70ms);
+  }
+
+  .cap[data-on] .cap__line > span {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .cap__label {
+    margin: 0 0 0.75rem;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: var(--ink-soft);
+  }
+
+  .cap__title {
+    margin: 0 0 1rem;
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: clamp(3rem, 7vw, 6.5rem);
+    line-height: 0.88;
+    letter-spacing: -0.02em;
+  }
+
+  .cap__text,
+  .cap__foot {
+    opacity: 0;
+    translate: 0 0.75rem;
+    filter: blur(6px);
+    transition:
+      opacity 700ms var(--ease-out),
+      translate 900ms var(--ease-out),
+      filter 700ms var(--ease-out);
+    transition-delay: calc(var(--i, 0) * 70ms);
+  }
+
+  .cap[data-on] .cap__text,
+  .cap[data-on] .cap__foot {
+    opacity: 1;
+    translate: 0 0;
+    filter: blur(0);
+  }
+
+  .cap__text {
+    margin: 0 0 1.25rem;
+    max-width: 46ch;
+    font-size: clamp(0.9375rem, 1.15vw, 1.0625rem);
+    line-height: 1.6;
+    color: var(--ink-soft);
+    text-wrap: pretty;
+  }
+
+  .cap__foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem 1.5rem;
+    font-size: 0.8125rem;
+    font-weight: 500;
+  }
+
+  .cap__states {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    color: rgb(244 245 246 / 0.55);
+  }
+
+  .cap__states [data-on] {
+    color: var(--ink);
+  }
+
+  .cap__states > span {
+    transition: color 240ms var(--ease-out);
+  }
+
+  .cap__states i {
+    width: 1.5rem;
+    height: 1px;
+    background: currentColor;
+  }
+
+  .cap__cta {
+    display: inline-flex;
+    padding: 0.55rem 0.95rem;
+    border-radius: 999px;
+    background: var(--ink);
+    color: var(--stage);
+    font-weight: 600;
+    font-size: 0.875rem;
+    text-decoration: none;
+    transition: transform 100ms ease-out;
+  }
+
+  .cap__cta:active {
+    transform: scale(0.97);
+  }
+
+  .cap__note {
+    color: rgb(244 245 246 / 0.45);
+    font-weight: 400;
+  }
+
+  /* Marcador 01 / 03 com barra */
+  .film__hud {
+    position: absolute;
+    z-index: 6;
+    right: var(--gutter);
+    bottom: clamp(1.75rem, 7svh, 4.5rem);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    line-height: 1;
+    color: var(--ink-faint);
+    font-variant-numeric: tabular-nums;
+    opacity: 0;
+    transition: opacity 400ms var(--ease-out);
+  }
+
+  .film__hud[data-on] {
+    opacity: 1;
+  }
+
+  .film__hud b {
+    font-weight: 400;
+    color: var(--ink);
+  }
+
+  .film__bar {
+    position: relative;
+    width: clamp(4rem, 8vw, 7rem);
+    height: 2px;
+    margin-left: 0.5rem;
+    background: rgb(244 245 246 / 0.18);
+    overflow: hidden;
+  }
+
+  .film__bar i {
+    position: absolute;
+    inset: 0;
+    background: var(--red);
+    transform-origin: 0 50%;
+    transform: scaleX(0);
+  }
+
+  @media (max-aspect-ratio: 1/1) {
+    .film__title {
+      flex-direction: column;
+      gap: 0.75rem;
+      translate: 0 -62%;
+      font-size: clamp(4.5rem, 27vw, 8rem);
+    }
+
+    .film__thumb {
+      width: min(64vw, 22rem);
+    }
+
+    .film__bigword {
+      top: 40%;
+      font-size: min(52vw, 34svh);
+    }
+
+    .film__hud {
+      top: calc(var(--header-h) + 1rem);
+      bottom: auto;
+      font-size: 1.25rem;
+    }
+
+    .cap {
+      bottom: calc(5.5rem + env(safe-area-inset-bottom));
+    }
+
+    .cap__title {
+      font-size: clamp(2.75rem, 13vw, 3.75rem);
+    }
+
+    .cap__note {
+      display: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .cap__line > span,
+    .cap__text,
+    .cap__foot {
+      transition: opacity 300ms ease-out;
+      transition-delay: 0ms;
+      filter: none;
+      translate: 0 0;
+    }
+    .cap__line > span {
+      transform: none;
+      opacity: 0;
+    }
+    .cap[data-on] .cap__line > span {
+      opacity: 1;
+    }
+  }
+</style>
