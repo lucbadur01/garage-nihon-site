@@ -57,18 +57,18 @@ Site institucional da Garage Nihon, centro automotivo premium em Campinas. Ele e
 Coletado do site atual em 01/12/2026. Inventário em `assets/README.md`, textos originais em `assets/content/textos-site-atual.md`.
 - **Logo:** `assets/brand/` (cabeçalho: `logo-nihon-horizontal.png`). Usar exatamente como está, sem redesenhar.
 - **Contato:** WhatsApp (19) 99808-5212 (`5519998085212`), Av. Brasil, 1923 - Jardim Brasil - Campinas/SP.
+- **Horário:** segunda a sexta, 8h às 18h; sábado, 8h às 13h.
 - **História (fonte: site atual):** em 1991 Eduardo, sócio fundador, volta do Japão e monta com o irmão André uma auto elétrica. Em 1999 surge a Nihon Sound. O site fala em "mais de 30 anos de experiência".
 - **Avaliações:** 4 avaliações do Google publicadas no site atual, com nome do autor, e selo "4,6 no Google" (conferir a nota atual).
 - **Certificações com prova no site:** Autorizada 3M Películas (desde 2022) e Dimension Customs (revestimento cerâmico). Liqui Moly, K&N, Fuchs e Mahovi aparecem como marcas usadas na mecânica.
 - **Mídia real:** fotos de trabalhos e da fachada em `assets/photos/`. Vídeo real de PPF numa BMW 330 M Sport preta, filmado no estúdio da loja, em `assets/video/`, com 20 quadros em `assets/photos/frames-video/`.
 
-Ainda faltam (pedir, não inventar):
-- Horário de funcionamento: não consta no site.
-- Logos limpos das certificações. GYEON, AVG, Across e BLAM não aparecem no site atual.
-- Fotos recentes do Instagram.
-- Texto próprio sobre insulfilme: a página atual é uma cópia da de Performance.
+- **Fotos atuais do Instagram:** `assets/photos/instagram/` (McLaren antes e depois, Hellcat, Lucid Air, fachada 2026).
+- **Logos de certificação:** 3M, GYEON e Liqui Moly em `assets/certifications/logos/`. A fachada mostra placas de 3M, AVG e Liqui Moly.
+- **Insulfilm:** rascunho pesquisado em `assets/content/texto-insulfilm.md`, aguardando aprovação.
+- **Confirmado pelo dono (01/12/2026):** "15 prêmios recebidos" e "o melhor e o primeiro AutoShop de Campinas/SP" podem ser usados.
 
-Alegações do site atual que só entram se confirmadas: "15 prêmios recebidos" (não diz quais), "o melhor e o primeiro AUTOSHOP de Campinas".
+Ainda faltam (pedir, não inventar): logos de AVG, Across e BLAM.
 
 Não fabricar depoimentos, notas de avaliação, número de carros atendidos, anos de mercado, preços, prazos de garantia ou condições do ambiente.
 

@@ -13,7 +13,7 @@ Copiados como estão no site em 01/12/2026, incluindo erros de digitação do or
 - **Facebook:** https://www.facebook.com/garagenihon
 - **YouTube:** https://www.youtube.com/channel/UCfKv1n_E9FK94gdk2pl-nMw (vídeo em destaque no site: https://www.youtube.com/watch?v=-T-d5kym7kw)
 - **Razão social:** NOVA NB COMERCIO DE PEÇAS EIRELLI – ME · CNPJ 27.112.266/0001-82
-- **Horário de funcionamento:** NÃO CONSTA no site.
+- **Horário de funcionamento** (informado pelo dono, 01/12/2026): segunda a sexta, 8h às 18h; sábado, 8h às 13h.
 
 ## Identidade visual do site atual
 
@@ -55,7 +55,7 @@ Alguns anos depois, em 1999, uma sub divisão foi criada para atender a parte de
 
 Hoje a Nihon é sinônimo de excelência, qualidade e referência para muitas pessoas e várias empresas do setor automotivo do Brasil e principalmente de Campinas/SP e Região do interior de São Paulo.
 
-Contadores: **30** anos de experiência · **15** prêmios recebidos (o site não lista quais são os prêmios)
+Contadores: **30** anos de experiência · **15** prêmios recebidos. Confirmado pelo dono em 01/12/2026.
 
 ### Avaliações do Google publicadas no site
 
@@ -139,4 +139,4 @@ Principais serviços: Projetos personalizados · Priorizamos a Qualidade · Mult
 ## Insulfilme, página /insulfilme/
 
 **Atenção:** essa página não tem texto próprio sobre insulfilme. O título é "Películas de vidro", mas o conteúdo é uma cópia da página de Performance. A única frase específica é: "Somos autorizados 3m. Em 2022 entramos para o time de empresas homologadas e autorizadas par ao uso de pelícuas 3M."
-O texto do capítulo de insulfilme vai precisar ser escrito com informação dada por vocês.
+Texto novo escrito a partir de pesquisa: `texto-insulfilm.md`.

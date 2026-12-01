@@ -1,7 +1,7 @@
 # Materiais reais da Garage Nihon
 
 Coletados em 01/12/2026 do site atual (garagenihon.com.br e sua biblioteca de mídia). Os arquivos estão com novos nomes; os nomes originais aparecem entre parênteses.
-O Instagram não foi acessado: ele exige login.
+O Instagram não foi acessado porque exige login. As fotos do Instagram foram enviadas pelo dono e estão em `photos/instagram/`.
 
 ## brand/: logo, usado exatamente como está
 
@@ -33,6 +33,14 @@ Todos são PNG, sem SVG. O logo é vermelho e branco com contorno preto.
 - performance-mustang-motor.jpg, performance-diagnostico.jpg, performance-remap-notebook.jpg
 - multimidia-toyota.jpg
 
+### photos/instagram/: enviadas pelo dono (01/12/2026), as melhores fotos atuais
+
+- **mclaren-570s-antes-depois.jpg** (1125×2000): McLaren amarela brilhante no estúdio e, embaixo, o mesmo carro em verde-limão fosco. Teto de luz hexagonal, piso xadrez e placa NIHON. É o melhor antes e depois disponível. O serviço feito não está identificado; confirmar antes de legendar.
+- **dodge-hellcat-srt-frente.jpg** (1125×1500): Challenger SRT Hellcat com faróis acesos e reflexo hexagonal no capô. Ótima para o capítulo de vitrificação.
+- **lucid-air-salao.jpg** (1125×844): Lucid Air branco no salão, com placa NIHON.
+- **fachada-loja-2026.jpg** (1125×844): fachada atual "TUDO PARA O SEU CARRO!", com placas 3M, AVG e Liqui Moly à vista e um Porsche 911 amarelo e outro branco na frente.
+- **evento-avg-carros-adesivados.webp** (400×380, pequena): carros com adesivos AVG num evento. Serve só como prova da parceria, não como foto principal.
+
 ### photos/frames-video/: quadros do vídeo real de PPF
 
 São 20 quadros (1920×1080) tirados de `video/ppf-bmw-330-m-sport-preta.mp4`. Mostram a BMW 330 preta no estúdio da loja: teto com luz hexagonal, piso xadrez e detalhes vermelhos.
@@ -47,11 +55,18 @@ Os melhores para foto principal: **14** (frente com o reflexo hexagonal), **24**
 - autorizado-3m-arte.jpg: arte "Autorizada 3M Películas", com o telefone
 - autorizado-dimension-arte.jpg e protecao-nano-ceramica-dimension-arte.jpg: artes "Dimension Customs", "Exclusivo revestimento cerâmico com tecnologia UV Control"
 
-Não há logos limpos (vetor ou PNG transparente) de 3M Pro Shop, GYEON, AVG, Liqui Moly, Across nem BLAM no site atual.
+### certifications/logos/: logos oficiais em vetor
+
+- 3m.svg: marca 3M em vetor, do pacote Simple Icons (fonte indicada: 3m.com; o site da 3M bloqueia download automático). Cor oficial #FF0000.
+- gyeon.svg: retirado do cabeçalho do site oficial gyeon.co.
+- liqui-moly.svg: retirado do site oficial liqui-moly.com. O manual da marca proíbe redesenhar, distorcer ou mudar as cores.
+
+Faltam AVG, Across e BLAM. Não encontrei site oficial dessas marcas para confirmar o logo certo.
 
 ## content/
 
 - textos-site-atual.md: todos os textos, contatos, cores e fontes, copiados como estão.
+- texto-insulfilm.md: texto novo de insulfilm, escrito a partir de pesquisa (rascunho para aprovação).
 
 ## Descartado (não usar)
 
