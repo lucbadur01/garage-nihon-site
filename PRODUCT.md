@@ -10,7 +10,13 @@ Site responsivo. Prioridade entre celular e desktop não foi definida; a ação 
 
 ## Stack
 
-Delegado: Astro, gerando HTML/CSS estático com JavaScript mínimo. É um site institucional de negócio local, então o que importa é carregar rápido no celular, ter bom SEO local (Campinas) e ser barato de hospedar. Não precisa de backend: o orçamento acontece no WhatsApp. Destino de deploy ainda não definido (qualquer host estático serve: Vercel, Netlify, Cloudflare Pages).
+Definido pelo dono do projeto:
+- **Astro** como base, gerando HTML/CSS estático.
+- **React** apenas nas partes animadas, como ilhas do Astro (`client:*`). O resto do site fica em componentes `.astro`, sem JavaScript no cliente.
+- **Motion** (motion.dev) para animação, dentro dessas ilhas React.
+- **Lenis** para scroll suave.
+
+Destino de deploy ainda não definido (qualquer host estático serve: Vercel, Netlify, Cloudflare Pages).
 
 ## Users
 
